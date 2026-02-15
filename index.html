@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我们的婚礼</title>
+  <style>
+    * {
+      margin: 0;
+      box-sizing: border-box; /* 新增：避免内边距/边框撑大元素 */
+    }
+    body {
+      background-color: rgb(235, 235, 235);
+      /* 新增：让body占满窗口高度，避免内容过少时布局塌陷 */
+      min-height: 100vh;
+    }
+    .header {
+      background-color: rgb(255, 255, 255);
+      width: 100%;
+      height: 60px; /* 头部高度固定60px是合理的，无需改 */
+      display: flex; /* 替换float，更稳定的头部布局 */
+    }
+    .left{
+      width: 50%;
+      height: 60px;
+      text-align: center;
+    }
+    .left a{
+      text-decoration: none;
+      color: rgb(0, 0, 0);
+      line-height: 60px;
+      border-bottom: 4px solid pink;
+    }
+    .right{
+      width: 50%;
+      height: 60px;
+      text-align: center;
+    }
+    .right a{
+      text-decoration: none;
+      color: rgb(0, 0, 0);
+      line-height: 60px;
+    }
+
+    .box {
+      width: 80%;
+      margin: 0 auto;
+      padding: 10px 0; /* 替代margin-top，布局更均匀 */
+    }
+
+    /* 核心修改：把固定height改成视口单位vh */
+    .video-1 ,.video-2 ,.video-3 {
+      height: 70vh; /* 改为窗口高度的70%，窗口缩小则高度同步缩 */
+      width: 80%;
+      background-color: rgb(255, 255, 255);
+      margin: 10px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex; /* 保留Flex，去掉float */
+      gap: 15px; /* 新增：替代margin-left，更优雅的间距 */
+      padding: 25px; /* 替代子元素的margin-top/margin-left */
+    }
+
+    /* 子元素高度改为100%，继承父容器的vh高度 */
+    .video-1-left ,.video-2-left ,.video-3-left{
+      height: 100%; /* 关键：不再固定400px，继承父容器的70vh */
+      width: 30%; /* 宽度仍保留百分比，跟着父容器变 */
+      /* background-color: aquamarine; */
+      text-align: center;
+      display: flex; /* 新增：让文字垂直居中，更美观 */
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box .video-1 .video-1-left .first,
+    .box .video-2 .video-2-left .second,
+    .box .video-3 .video-3-left .third{
+      font-size: clamp(20px, 3vw, 30px); /* 新增：文字也响应式，窗口小则文字小 */
+      /* 去掉line-height: 400px，改用flex居中 */
+    }
+
+    .video-1-right ,.video-2-right ,.video-3-right{
+      height: 100%; /* 关键：不再固定400px，继承父容器的70vh */
+      flex: 1; /* 替代65%宽度，自动填充剩余空间，更稳定 */
+      background-color: blue;
+      /* 去掉float: left和margin-top，Flex布局下无需 */
+    }
+
+    .foot {
+      height: 250px; /* 底部高度固定合理，若想响应式可改20vh */
+      width: 100%;
+      background-color: aliceblue;
+      margin-top: 10px; /* 新增：和上面内容拉开间距 */
+    }
+    .foot{
+      text-align: center;
+      overflow: auto;
+    }
+    .foot .row-1{
+      color: rgb(0, 0, 0);
+      font-size: 20px;
+    }
+
+    .text-a{
+      height: 30px;
+      width: 80%;
+      /* background-color: burlywood; */
+      margin: 0 auto;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="left">
+      <a href="./index.html">婚礼视频</a>
+    </div>
+    <div class="right">
+      <a href="./mjfat.html">明君影视</a>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="video-1">
+      <div class="video-1-left">
+        <p class="first">微电影</p>
+      </div>
+      <div class="video-1-right"></div>
+    </div>
+
+    <div class="video-2">
+      <div class="video-2-left">
+        <p class="second">迎亲</p>
+      </div>
+      <div class="video-2-right"></div>
+    </div>
+
+    <div class="video-3">
+      <div class="video-3-left">
+        <p class="third">典礼</p>
+      </div>
+      <div class="video-3-right"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="text-a">
+    <p class="row-1">合作伙伴</p>
+    </div>
+  </div>
+</body>
+</html>
